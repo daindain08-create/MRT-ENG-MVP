@@ -1,0 +1,3195 @@
+{
+  "packet": "MRT-ENG-INPUT",
+  "version": "2",
+  "scope": "合成・自己保有、外部原典なし",
+  "rules": {
+    "direct": "scope fields and all target slots must be directly covered; use content independently of evidence integrity",
+    "map": "bridge mapping required only for unresolved identifiers; missing evidence is not incompatibility",
+    "general": "typed dependencies are resolved from each snapshot; evidence integrity and scope fit each evaluated separately; universe completeness is version-bound"
+  },
+  "cases": [
+    {
+      "fixture_id": "D01",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        }
+      ],
+      "obligations": [],
+      "supports": [
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        }
+      ],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "failed"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            }
+          ],
+          "reason": "adopted excerpt integrity invalidated",
+          "approval": "synthetic-fixture-only"
+        },
+        "supersedes": {
+          "ref": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          "prior": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents"
+    },
+    {
+      "fixture_id": "D02",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        },
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "proposition": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+          "scope_id": {
+            "record_type": "Scope",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "kind": "record_attestation",
+          "scope": {
+            "edition": "rev7",
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "left_ids": [
+              "K",
+              "L"
+            ],
+            "right_ids": [
+              "01",
+              "02"
+            ]
+          },
+          "proof_state": {
+            "value": "U",
+            "reason": "対応表未定位; supported paths not supplied",
+            "refs": []
+          },
+          "source_locator": {
+            "evidence": {
+              "record_type": "Evidence",
+              "id": "eBridgeRequirement",
+              "version": 1
+            },
+            "line_range": [
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "obligations": [
+        {
+          "ref": {
+            "record_type": "Obligation",
+            "id": "O_B",
+            "version": 1
+          },
+          "needed": "ID correspondence K/L↔01/02",
+          "evidence": {
+            "tag": "Unlocated",
+            "description": "approved correspondence"
+          },
+          "required_claim": {
+            "record_type": "Claim",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "required_scope": {
+            "record_type": "Scope",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "origin": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "discharge_status": {
+            "value": "U",
+            "reason": "approved correspondence not located",
+            "refs": []
+          },
+          "discharge_basis": [],
+          "evidence_slot": {
+            "tag": "Unlocated",
+            "expected_type": "Evidence",
+            "reason": "approved correspondence not located"
+          }
+        }
+      ],
+      "supports": [
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        },
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "map",
+          "obligations": [
+            {
+              "record_type": "Obligation",
+              "id": "O_B",
+              "version": 1
+            }
+          ]
+        }
+      ],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "K",
+                "L"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning K,L",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eBridgeRequirement",
+              "version": 1
+            },
+            "anchor": "D02.bridge_requirement_declaration:1",
+            "body": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+            "scope": {
+              "edition": "rev7",
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "left_ids": [
+                "K",
+                "L"
+              ],
+              "right_ids": [
+                "01",
+                "02"
+              ]
+            },
+            "integrity": "verified",
+            "source_role": "declaration of a requirement only; not evidence of fulfillment",
+            "source_slot": "OP48 synthetic fixture declaration"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "failed"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "K",
+                "L"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning K,L",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eBridgeRequirement",
+              "version": 1
+            },
+            "anchor": "D02.bridge_requirement_declaration:1",
+            "body": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+            "scope": {
+              "edition": "rev7",
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "left_ids": [
+                "K",
+                "L"
+              ],
+              "right_ids": [
+                "01",
+                "02"
+              ]
+            },
+            "integrity": "verified",
+            "source_role": "declaration of a requirement only; not evidence of fulfillment",
+            "source_slot": "OP48 synthetic fixture declaration"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            }
+          ],
+          "reason": "adopted excerpt integrity invalidated",
+          "approval": "synthetic-fixture-only"
+        },
+        "supersedes": {
+          "ref": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          "prior": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents",
+      "scopes": [
+        {
+          "ref": {
+            "record_type": "Scope",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "binders": [
+            {
+              "id": "pair",
+              "type": "item-identifier correspondence",
+              "quantifier": "exists",
+              "depends_on": []
+            }
+          ],
+          "assumptions": [],
+          "domain": {
+            "edition": "rev7",
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "left_ids": [
+              "K",
+              "L"
+            ],
+            "right_ids": [
+              "01",
+              "02"
+            ]
+          },
+          "coordinates": "identifier spaces K/L and 01/02",
+          "measure": {
+            "state": "NA",
+            "reason": "finite identifier correspondence, not a measure statement"
+          },
+          "witnesses": [
+            {
+              "binder": "pair",
+              "depends_on": [],
+              "condition": "approved table, both lists covered; witness unconfirmed"
+            }
+          ],
+          "property": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+          "anchors": [
+            {
+              "evidence": {
+                "record_type": "Evidence",
+                "id": "eBridgeRequirement",
+                "version": 1
+              },
+              "line_range": [
+                1,
+                1
+              ],
+              "kind": "synthetic requirement text only; no matching table"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_id": "D03",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        }
+      ],
+      "obligations": [],
+      "supports": [
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        },
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        }
+      ],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "failed"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            }
+          ],
+          "reason": "adopted excerpt integrity invalidated",
+          "approval": "synthetic-fixture-only"
+        },
+        "supersedes": {
+          "ref": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          "prior": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents"
+    },
+    {
+      "fixture_id": "D04",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        },
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "a",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        }
+      ],
+      "obligations": [],
+      "supports": [
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "UP",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "a",
+            "version": 1
+          },
+          "rule": "direct"
+        },
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            {
+              "record_type": "Claim",
+              "id": "a",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        },
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            {
+              "record_type": "Claim",
+              "id": "a",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        }
+      ],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": [],
+          "upstream": {
+            "claim": {
+              "record_type": "Claim",
+              "id": "a",
+              "version": 1
+            },
+            "listed": [
+              {
+                "record_type": "Support",
+                "id": "UP",
+                "version": 1
+              }
+            ],
+            "enumeration_evidence": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            }
+          }
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "failed"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": [],
+          "upstream": {
+            "claim": {
+              "record_type": "Claim",
+              "id": "a",
+              "version": 1
+            },
+            "listed": [
+              {
+                "record_type": "Support",
+                "id": "UP",
+                "version": 1
+              }
+            ],
+            "enumeration_evidence": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            }
+          }
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            }
+          ],
+          "reason": "adopted excerpt integrity invalidated",
+          "approval": "synthetic-fixture-only"
+        },
+        "supersedes": {
+          "ref": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          "prior": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents"
+    },
+    {
+      "fixture_id": "D05",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        }
+      ],
+      "obligations": [],
+      "supports": [
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        },
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        }
+      ],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "03",
+                "04"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 03,04",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "failed"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "03",
+                "04"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 03,04",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": []
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            }
+          ],
+          "reason": "adopted excerpt integrity invalidated",
+          "approval": "synthetic-fixture-only"
+        },
+        "supersedes": {
+          "ref": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          "prior": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents"
+    },
+    {
+      "fixture_id": "D06",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        }
+      ],
+      "obligations": [],
+      "supports": [
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        },
+        {
+          "ref": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "requires": [
+            {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            }
+          ],
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "rule": "direct"
+        }
+      ],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 1
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": [
+            {
+              "id": "O_C",
+              "locator": {
+                "tag": "Unlocated",
+                "description": "unassessed candidate area"
+              }
+            }
+          ]
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            },
+            "anchor": "eA:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "failed"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eB",
+              "version": 1
+            },
+            "anchor": "eB:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [
+            {
+              "record_type": "Support",
+              "id": "A",
+              "version": 1
+            },
+            {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            }
+          ],
+          "unassessed": [
+            {
+              "id": "O_C",
+              "locator": {
+                "tag": "Unlocated",
+                "description": "unassessed candidate area"
+              }
+            }
+          ]
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eA",
+              "version": 2
+            }
+          ],
+          "reason": "adopted excerpt integrity invalidated",
+          "approval": "synthetic-fixture-only"
+        },
+        "supersedes": {
+          "ref": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          "prior": {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents"
+    },
+    {
+      "fixture_id": "D07",
+      "target": {
+        "record_type": "Claim",
+        "id": "c",
+        "version": 1
+      },
+      "guarantee": "internal-record-only",
+      "rules_version": "r1",
+      "claims": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "scope": {
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "edition": "rev7",
+            "slots": [
+              "01",
+              "02"
+            ],
+            "guarantee": "internal-record-only",
+            "quantifier": "all"
+          }
+        }
+      ],
+      "obligations": [],
+      "supports": [],
+      "X0": {
+        "snapshot_id": "X0",
+        "version": 1,
+        "corpus_version": "v0",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "coverage": {
+          "ref": {
+            "record_type": "Completeness",
+            "id": "q",
+            "version": 1
+          },
+          "target": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "corpus_version": "v0",
+          "rules_version": "r1",
+          "enumeration_evidence": {
+            "record_type": "Evidence",
+            "id": "index",
+            "version": 1
+          },
+          "listed": [],
+          "unassessed": []
+        }
+      },
+      "X1": {
+        "snapshot_id": "X1",
+        "version": 1,
+        "corpus_version": "v1",
+        "evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "index",
+              "version": 1
+            },
+            "anchor": "index:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "eNew",
+              "version": 1
+            },
+            "anchor": "eNew:1",
+            "scope": {
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "edition": "rev7",
+              "slots": [
+                "01",
+                "02"
+              ],
+              "guarantee": "internal-record-only",
+              "quantifier": "all"
+            },
+            "body": "自作点検票 rev7/east-warehouse/morning 01,02",
+            "integrity": "verified"
+          }
+        ],
+        "prior_coverage": {
+          "record_type": "Completeness",
+          "id": "q",
+          "version": 1
+        },
+        "revision": {
+          "ref": {
+            "record_type": "Revision",
+            "id": "rev",
+            "version": 1
+          },
+          "old": [
+            "X0",
+            1
+          ],
+          "new": [
+            "X1",
+            1
+          ],
+          "changed_ids": [
+            {
+              "record_type": "Evidence",
+              "id": "eNew",
+              "version": 1
+            }
+          ],
+          "reason": "related corpus area added",
+          "approval": "synthetic-fixture-only"
+        },
+        "new_area": {
+          "id": "O_Q",
+          "source": {
+            "record_type": "Evidence",
+            "id": "eNew",
+            "version": 1
+          }
+        }
+      },
+      "history_policy": "preserve X0 and resolved historical record contents"
+    }
+  ],
+  "f41": [
+    {
+      "fixture_id": "F41-01",
+      "base_cases": [
+        "D02",
+        "D03",
+        "D05"
+      ],
+      "input_rule": "use unchanged inputs; independently inspect scope fit and path exclusion trace"
+    },
+    {
+      "fixture_id": "F41-02",
+      "base_cases": [
+        "D02",
+        "D03"
+      ],
+      "changed_ids_inputs": {
+        "m1": [
+          {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          }
+        ],
+        "m2": [
+          "eA"
+        ],
+        "m3": [
+          {
+            "record_type": "Claim",
+            "id": "eA",
+            "version": 2
+          }
+        ],
+        "m4": [
+          {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 1
+          }
+        ],
+        "m5": [
+          {
+            "record_type": "Evidence",
+            "id": "eA",
+            "version": 2
+          },
+          {
+            "record_type": "Support",
+            "id": "A",
+            "version": 1
+          }
+        ],
+        "m6": []
+      }
+    }
+  ],
+  "baseline": {
+    "packet_version": "1",
+    "sha256": "98ab1fe8f982f5630909fa3d768a92d46fe7f2e8bca91aad274e6021105d7adc",
+    "preservation": "D02 only: declare unproved requirement and typed references; actual correspondence remains unlocated. D/F41 baselines and v1 bytes are unchanged."
+  },
+  "l02": {
+    "profile": {
+      "name": "G2-L02-OP48-profile@1",
+      "status": "MVP projection (not an amendment to G2)",
+      "identity": "Every IR record has mandatory ref encoding record_type,id,version. Type and id nonempty; positive integer version, never boolean. Keys unique within frozen registry, by exact tuple. Resolution must distinguish declared current refs from history, no latest rebinding. Unresolved Located ref is structural FAIL; external typed refs (Source/Rule/Snapshot/Environment) resolve to declared registries.",
+      "missing_values": "Missing and null are forbidden in required fields. U only in explicit assessment/unknown alternatives, with a reason. NA only in Measure with reason. RefSlot accepts Located or Unlocated (expected_type and reason, no id/version); only Completeness.coverage and Judgment.completeness_ref admit RefSlot within the core IR. Raw acquisition and source information use explicit tagged unknown alternatives only where indicated below. Empty Sets mean confirmed empty or no registered entries, never a claim of exhaustive evidence.",
+      "value_types": {
+        "Text": "nonempty UTF-8 string",
+        "Bit": "integer 0 or 1; not bool",
+        "Domain": "declared JSON object with nonempty named fields; synthetic domain edition/coordinate/phase and finite ID domains; no implicit universe",
+        "Kind": [
+          "observation",
+          "conditional_consequence",
+          "ordinary_mathematics",
+          "formal_verification",
+          "record_attestation"
+        ],
+        "TextOrFormal": "Text or {expression:Text,environment:Ref<Environment>}",
+        "Assessment": "{value:T/F/U,reason:Text,refs:Set<typed Ref>,target?: typed Ref or distinct field locator}; explicit reason; T/F must have an appropriate grounded referent, syntactic resolution does not certify semantics; E/A/M target required",
+        "Binder": "{id:Text,type:Text,quantifier:forall|exists|free,depends_on:List<earlier binder id>}; list order records binder order",
+        "Assumption": "{proposition:TextOrFormal,binder_ids:Set<declared binder id>}",
+        "Witness": "{binder:declared binder id,depends_on:Set<declared binder id>,condition:Text}; declaration is not existence proof",
+        "Measure": "{state:declared,domain:whole|restricted,description:Text} or {state:U|NA,reason:Text}",
+        "Anchor": "{evidence:Ref<Evidence>,kind:Text,line_range?:1-based inclusive pair,byte_range?:0-based half-open pair}; one or more ranges required",
+        "Ranges": "{line_range?:1-based inclusive pair,byte_range?:0-based half-open pair}; one or more; integer bounds; first≤last, byte first<last",
+        "HashOrUnknown": "{algorithm:SHA-256,target:Text,digest:64 lowercase hex} or {state:U,reason:Text}; packet hash does not replace source hash",
+        "Acquisition": "{from:Text,method:Text,timestamp:TimeOrUnknown,conversion:Text}",
+        "Integrity": "{whole:Assessment,excerpt:Assessment}",
+        "Availability": "{state:acquired|missing|unobtainable,reason:Text}",
+        "EnumerationBasis": "{kind:Kind,permitted_paths:Set<Ref<Support>>,anchors:NonemptyList<Anchor>}",
+        "Coverage": "{id:Text,state:valid|excluded|unresolved|unassessed,candidate:RefSlot<Support>,basis:Set<typed Ref>,reason:Text,source?:RefSlot<Evidence>}; excluded requires basis; unique id per coverage",
+        "Approval": "{state:approved,responsible:Text,authorization_id:Text} or {state:unapproved,reason:Text}",
+        "TimeOrUnknown": "UTC ISO8601 timestamp with Z, or {state:U,reason:Text}"
+      },
+      "required_fields": {
+        "Claim": {
+          "proposition": "TextOrFormal",
+          "scope_id": "Ref<Scope>",
+          "kind": "Kind"
+        },
+        "Evidence": {
+          "source_version": "Ref<Source>",
+          "path": "Text",
+          "ranges": "Ranges",
+          "raw_hash": "HashOrUnknown",
+          "snippet_hash": "HashOrUnknown",
+          "acquisition": "Acquisition",
+          "integrity": "Integrity",
+          "availability": "Availability"
+        },
+        "Scope": {
+          "binders": "List<Binder>",
+          "assumptions": "List<Assumption>",
+          "domain": "Domain",
+          "coordinates": "Text",
+          "measure": "Measure",
+          "witnesses": "List<Witness>",
+          "property": "Text",
+          "anchors": "List<Anchor>"
+        },
+        "Support": {
+          "inputs": "Set<Ref<Claim>>",
+          "target": "Ref<Claim>",
+          "rule": "Ref<Rule>",
+          "obligation_ids": "Set<Ref<Obligation>>",
+          "applicability": "Assessment",
+          "dependency_ids": "Set<Ref<Evidence|Claim|Rule|Snapshot|Source|Environment|Support|Obligation|Completeness>>"
+        },
+        "Obligation": {
+          "required_claim": "Ref<Claim>",
+          "origin": "Ref<Support|Claim|Scope|Evidence|Revision>",
+          "required_scope": "Ref<Scope>",
+          "discharge_status": "Assessment",
+          "evidence_ids": "Set<Ref<Evidence>>",
+          "discharge_basis": "Set<Ref<Evidence|Claim|Support>>",
+          "reopen_condition": "Text"
+        },
+        "Completeness": {
+          "target": "Ref<Claim>",
+          "scope": "Ref<Scope>",
+          "corpus_version": "Text",
+          "rules_version": "Text",
+          "enumeration_basis": "EnumerationBasis",
+          "coverage": "List<Coverage>",
+          "validity": "Assessment",
+          "anchor": "Anchor"
+        },
+        "Revision": {
+          "old_revision_id": "Ref<Snapshot>",
+          "new_revision_id": "Ref<Snapshot>",
+          "changed_ids": "Set<Ref<IR>>",
+          "reason": "Text",
+          "relation": "invalidation|correction|refutation",
+          "approval": "Approval",
+          "timestamp": "TimeOrUnknown"
+        },
+        "Judgment": {
+          "target": "Ref<Claim>",
+          "snapshot": "Ref<Snapshot>",
+          "E": "Assessment",
+          "A": "Assessment",
+          "M": "Assessment",
+          "decision": "RETAIN|REVIEW_REQUIRED",
+          "support_knowledge": "EXISTS|NONE_IN_SCOPE|UNKNOWN",
+          "V": "Bit",
+          "Q": "Bit",
+          "valid_paths": "Set<Ref<Support>>",
+          "unresolved": "Set<Ref<Obligation>>",
+          "completeness_ref": "RefSlot<Completeness>",
+          "reasons": "NonemptyList<Text>"
+        }
+      },
+      "pipeline": "L02 validates normalized or emitted records plus registry (including external refs); validate input projection and prospective formal output separately. On structural failure retain raw diagnostics, do not publish formal Judgment for the failed unit. Syntax/state/shape checks are not mathematical validation or coverage completeness. Evaluate G2 semantics separately. v1 D02 intentionally fails the required_claim reference. Holes not otherwise covered by explicit U/N/A alternatives remain FAIL. The example's supplied Judgment is solely structural test data and must never pass into the evaluator as a computed result. The D02 requirement-source Evidence is present unchanged in X0/X1; it attests the requirement text, not the item mapping, and is not a discharge basis."
+    },
+    "example": {
+      "registries": {
+        "Source": [
+          {
+            "record_type": "Source",
+            "id": "synthetic-op48-example",
+            "version": 1
+          }
+        ],
+        "Rule": [
+          {
+            "record_type": "Rule",
+            "id": "map",
+            "version": 1
+          }
+        ],
+        "Snapshot": [
+          {
+            "record_type": "Snapshot",
+            "id": "X0",
+            "version": 1
+          },
+          {
+            "record_type": "Snapshot",
+            "id": "X1",
+            "version": 1
+          }
+        ],
+        "Environment": []
+      },
+      "records": {
+        "Claim": [
+          {
+            "ref": {
+              "record_type": "Claim",
+              "id": "c",
+              "version": 1
+            },
+            "proposition": "点検票を内部記録として照合する。",
+            "scope_id": {
+              "record_type": "Scope",
+              "id": "s",
+              "version": 1
+            },
+            "kind": "record_attestation"
+          },
+          {
+            "ref": {
+              "record_type": "Claim",
+              "id": "bridge.KL.0102",
+              "version": 1
+            },
+            "proposition": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+            "scope_id": {
+              "record_type": "Scope",
+              "id": "bridge.KL.0102",
+              "version": 1
+            },
+            "kind": "record_attestation"
+          }
+        ],
+        "Evidence": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 1
+            },
+            "source_version": {
+              "record_type": "Source",
+              "id": "synthetic-op48-example",
+              "version": 1
+            },
+            "path": "synthetic/example.txt",
+            "ranges": {
+              "line_range": [
+                1,
+                1
+              ]
+            },
+            "raw_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture, independent full source unavailable"
+            },
+            "snippet_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture; no claim of byte integrity"
+            },
+            "acquisition": {
+              "from": "OP48 synthetic fixture",
+              "method": "declared",
+              "timestamp": {
+                "state": "U",
+                "reason": "fixture does not assert actual acquisition timestamp"
+              },
+              "conversion": "UTF-8/LF profile"
+            },
+            "integrity": {
+              "whole": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              },
+              "excerpt": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              }
+            },
+            "availability": {
+              "state": "missing",
+              "reason": "shape fixture; no source attached"
+            }
+          }
+        ],
+        "Scope": [
+          {
+            "ref": {
+              "record_type": "Scope",
+              "id": "s",
+              "version": 1
+            },
+            "binders": [
+              {
+                "id": "pair",
+                "type": "item-identifier correspondence",
+                "quantifier": "exists",
+                "depends_on": []
+              }
+            ],
+            "assumptions": [],
+            "domain": {
+              "edition": "rev7",
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "left_ids": [
+                "K",
+                "L"
+              ],
+              "right_ids": [
+                "01",
+                "02"
+              ]
+            },
+            "coordinates": "identifier spaces K/L and 01/02",
+            "measure": {
+              "state": "NA",
+              "reason": "finite identifier correspondence, not a measure statement"
+            },
+            "witnesses": [
+              {
+                "binder": "pair",
+                "depends_on": [],
+                "condition": "approved table, both lists covered; witness unconfirmed"
+              }
+            ],
+            "property": "対象の有限点検票を内部記録として扱う",
+            "anchors": [
+              {
+                "evidence": {
+                  "record_type": "Evidence",
+                  "id": "e",
+                  "version": 1
+                },
+                "line_range": [
+                  1,
+                  1
+                ],
+                "kind": "synthetic-record: requirement only"
+              }
+            ]
+          },
+          {
+            "ref": {
+              "record_type": "Scope",
+              "id": "bridge.KL.0102",
+              "version": 1
+            },
+            "binders": [
+              {
+                "id": "pair",
+                "type": "item-identifier correspondence",
+                "quantifier": "exists",
+                "depends_on": []
+              }
+            ],
+            "assumptions": [],
+            "domain": {
+              "edition": "rev7",
+              "coordinate": "east-warehouse",
+              "phase": "morning",
+              "left_ids": [
+                "K",
+                "L"
+              ],
+              "right_ids": [
+                "01",
+                "02"
+              ]
+            },
+            "coordinates": "identifier spaces K/L and 01/02",
+            "measure": {
+              "state": "NA",
+              "reason": "finite identifier correspondence, not a measure statement"
+            },
+            "witnesses": [
+              {
+                "binder": "pair",
+                "depends_on": [],
+                "condition": "approved table, both lists covered; witness unconfirmed"
+              }
+            ],
+            "property": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+            "anchors": [
+              {
+                "evidence": {
+                  "record_type": "Evidence",
+                  "id": "e",
+                  "version": 1
+                },
+                "line_range": [
+                  1,
+                  1
+                ],
+                "kind": "synthetic-record: requirement only"
+              }
+            ]
+          }
+        ],
+        "Support": [
+          {
+            "ref": {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            },
+            "inputs": [],
+            "target": {
+              "record_type": "Claim",
+              "id": "c",
+              "version": 1
+            },
+            "rule": {
+              "record_type": "Rule",
+              "id": "map",
+              "version": 1
+            },
+            "obligation_ids": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              }
+            ],
+            "applicability": {
+              "value": "U",
+              "reason": "approved correspondence not supplied",
+              "refs": []
+            },
+            "dependency_ids": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              },
+              {
+                "record_type": "Rule",
+                "id": "map",
+                "version": 1
+              }
+            ]
+          }
+        ],
+        "Obligation": [
+          {
+            "ref": {
+              "record_type": "Obligation",
+              "id": "O_B",
+              "version": 1
+            },
+            "required_claim": {
+              "record_type": "Claim",
+              "id": "bridge.KL.0102",
+              "version": 1
+            },
+            "origin": {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            },
+            "required_scope": {
+              "record_type": "Scope",
+              "id": "bridge.KL.0102",
+              "version": 1
+            },
+            "discharge_status": {
+              "value": "U",
+              "reason": "approved correspondence not supplied",
+              "refs": []
+            },
+            "evidence_ids": [],
+            "discharge_basis": [],
+            "reopen_condition": "approved versioned correspondence becomes available"
+          }
+        ],
+        "Completeness": [
+          {
+            "ref": {
+              "record_type": "Completeness",
+              "id": "q",
+              "version": 1
+            },
+            "target": {
+              "record_type": "Claim",
+              "id": "c",
+              "version": 1
+            },
+            "scope": {
+              "record_type": "Scope",
+              "id": "s",
+              "version": 1
+            },
+            "corpus_version": "v0",
+            "rules_version": "r1",
+            "enumeration_basis": {
+              "kind": "record_attestation",
+              "permitted_paths": [
+                {
+                  "record_type": "Support",
+                  "id": "B",
+                  "version": 1
+                }
+              ],
+              "anchors": [
+                {
+                  "evidence": {
+                    "record_type": "Evidence",
+                    "id": "e",
+                    "version": 1
+                  },
+                  "line_range": [
+                    1,
+                    1
+                  ],
+                  "kind": "synthetic-record: requirement only"
+                }
+              ]
+            },
+            "coverage": [
+              {
+                "id": "registered-B",
+                "state": "unresolved",
+                "candidate": {
+                  "tag": "Located",
+                  "ref": {
+                    "record_type": "Support",
+                    "id": "B",
+                    "version": 1
+                  }
+                },
+                "basis": [],
+                "reason": "correspondence missing",
+                "source": {
+                  "tag": "Unlocated",
+                  "expected_type": "Evidence",
+                  "reason": "not located"
+                }
+              }
+            ],
+            "validity": {
+              "value": "U",
+              "reason": "candidate unresolved",
+              "refs": []
+            },
+            "anchor": {
+              "evidence": {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              },
+              "line_range": [
+                1,
+                1
+              ],
+              "kind": "synthetic-record: requirement only"
+            }
+          }
+        ],
+        "Revision": [
+          {
+            "ref": {
+              "record_type": "Revision",
+              "id": "rev",
+              "version": 1
+            },
+            "old_revision_id": {
+              "record_type": "Snapshot",
+              "id": "X0",
+              "version": 1
+            },
+            "new_revision_id": {
+              "record_type": "Snapshot",
+              "id": "X1",
+              "version": 1
+            },
+            "changed_ids": [
+              {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              }
+            ],
+            "reason": "illustrative fixture declaration",
+            "relation": "correction",
+            "approval": {
+              "state": "unapproved",
+              "reason": "L02 shape fixture only"
+            },
+            "timestamp": {
+              "state": "U",
+              "reason": "not an execution record"
+            }
+          }
+        ],
+        "Judgment": [
+          {
+            "ref": {
+              "record_type": "Judgment",
+              "id": "j",
+              "version": 1
+            },
+            "target": {
+              "record_type": "Claim",
+              "id": "c",
+              "version": 1
+            },
+            "snapshot": {
+              "record_type": "Snapshot",
+              "id": "X1",
+              "version": 1
+            },
+            "E": {
+              "value": "U",
+              "reason": "no corresponding fact confirmed",
+              "refs": [],
+              "target": {
+                "record_type": "Claim",
+                "id": "c",
+                "version": 1
+              }
+            },
+            "A": {
+              "value": "U",
+              "reason": "no corresponding fact confirmed",
+              "refs": [],
+              "target": {
+                "record_type": "Claim",
+                "id": "c",
+                "version": 1
+              }
+            },
+            "M": {
+              "value": "U",
+              "reason": "no corresponding fact confirmed",
+              "refs": [],
+              "target": {
+                "record_type": "Claim",
+                "id": "c",
+                "version": 1
+              }
+            },
+            "decision": "REVIEW_REQUIRED",
+            "support_knowledge": "UNKNOWN",
+            "V": 0,
+            "Q": 0,
+            "valid_paths": [],
+            "unresolved": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              }
+            ],
+            "completeness_ref": {
+              "tag": "Located",
+              "ref": {
+                "record_type": "Completeness",
+                "id": "q",
+                "version": 1
+              }
+            },
+            "reasons": [
+              "shape fixture with unresolved correspondence; no precomputed output to evaluator"
+            ]
+          }
+        ]
+      }
+    },
+    "variants": [
+      {
+        "id": "L02-01",
+        "patch": []
+      },
+      {
+        "id": "L02-02",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Claim/0/proposition"
+          }
+        ]
+      },
+      {
+        "id": "L02-03",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Evidence/0/source_version"
+          }
+        ]
+      },
+      {
+        "id": "L02-04",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Scope/0/binders"
+          }
+        ]
+      },
+      {
+        "id": "L02-05",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Support/0/inputs"
+          }
+        ]
+      },
+      {
+        "id": "L02-06",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Obligation/0/required_claim"
+          }
+        ]
+      },
+      {
+        "id": "L02-07",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Completeness/0/target"
+          }
+        ]
+      },
+      {
+        "id": "L02-08",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Revision/0/old_revision_id"
+          }
+        ]
+      },
+      {
+        "id": "L02-09",
+        "patch": [
+          {
+            "op": "remove",
+            "path": "/records/Judgment/0/target"
+          }
+        ]
+      },
+      {
+        "id": "L02-10",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Obligation/0/required_claim",
+            "value": null
+          }
+        ]
+      },
+      {
+        "id": "L02-11",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Obligation/0/required_claim",
+            "value": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "L02-12",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Obligation/0/required_claim",
+            "value": {
+              "record_type": "Claim",
+              "id": "bridge.KL.0102",
+              "version": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "L02-13",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Obligation/0/required_claim",
+            "value": {
+              "record_type": "Claim",
+              "id": "absent",
+              "version": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "L02-14",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Obligation/0/required_claim",
+            "value": {
+              "tag": "Unlocated",
+              "expected_type": "Claim",
+              "reason": "not located"
+            }
+          }
+        ]
+      },
+      {
+        "id": "L02-15",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Support/0/applicability/value",
+            "value": "unknown"
+          }
+        ]
+      },
+      {
+        "id": "L02-16",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Judgment/0/V",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "L02-17",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Completeness/0/coverage/0/source",
+            "value": {
+              "tag": "Unlocated",
+              "expected_type": "Evidence",
+              "reason": "not located",
+              "id": "fabricated",
+              "version": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "L02-18",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Completeness/0/coverage/0/candidate",
+            "value": {
+              "tag": "Located",
+              "ref": {
+                "record_type": "Support",
+                "id": "B",
+                "version": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "L02-19",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Scope/0/anchors/0/line_range",
+            "value": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L02-20",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/records/Obligation/0/required_scope",
+            "value": {
+              "record_type": "Scope",
+              "id": "s",
+              "version": 2
+            }
+          }
+        ]
+      }
+    ],
+    "legacy_control": {
+      "fixture_packet": "98ab1fe8f982f5630909fa3d768a92d46fe7f2e8bca91aad274e6021105d7adc",
+      "case_id": "D02",
+      "required_path": "/obligations/0/required_claim"
+    }
+  }
+}

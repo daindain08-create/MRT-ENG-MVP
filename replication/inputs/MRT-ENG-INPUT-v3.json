@@ -1,0 +1,679 @@
+{
+  "packet": "MRT-ENG-INPUT-v3",
+  "version": "v0.1.2",
+  "format": "Additive overlay. Read v1/v2 as separate immutable inputs; apply no mutations to inherited D01–D07, F41, L02 or legacy D02 controls.",
+  "baseline_inputs": [
+    {
+      "name": "MRT-ENG-INPUT-v1.json",
+      "sha256": "98ab1fe8f982f5630909fa3d768a92d46fe7f2e8bca91aad274e6021105d7adc"
+    },
+    {
+      "name": "MRT-ENG-INPUT-v2.json",
+      "sha256": "a7bf38c7fadff9bfad8bebab80e291ba07697ada42e3b22b157fb23e051883b0"
+    }
+  ],
+  "diagnostic": {
+    "field_path": "Schema-owned field; for a Located RefSlot child-ref failure report the RefSlot parent (direct Ref failures use their field; collection element violations use their actual element).",
+    "cause_path": "Exact failing JSON pointer including nested /ref as applicable. Derive from validation stack, not fixture identity, mutation metadata, or a table of expected output. No prefix matching. JSON pointer escape ~ and /."
+  },
+  "registry": {
+    "namespace": "per fixture",
+    "key": [
+      "record_type",
+      "id",
+      "version"
+    ],
+    "view_key": [
+      "snapshot_id",
+      "snapshot_version",
+      "record_type",
+      "id",
+      "version"
+    ],
+    "fixed_bytes": "Complete normalized UTF-8 JSON; sort keys recursively, compact separators, preserve array order, no ASCII substitution, reject non-finite numbers; compare all fixed fields.",
+    "evidence": "Original source and edition, excerpt identity, acquisition and its attested integrity stay fixed. Membership, effective admissibility and supersession consequences are evaluated separately.",
+    "support": "Target, declared premises, evidence and other dependencies, rule, required obligations, declared fixed applicability or justified U stay fixed. Put evaluated fit, path state, evidence state and reasons only in snapshot view.",
+    "view": "Snapshot membership and applicable evidence/path assessment have separate records. State-only variations are not input changed_ids. Resolve historical refs by exact triple and separately test current admissibility.",
+    "collision": "Check on insertion before evaluation or formal output. Equal key and equal fixed bytes may reuse entry. Equal key with different fixed bytes emits structural FAIL with both original and incoming locations and typed key; no overwrite, no formal Judgment for the affected fixture."
+  },
+  "controls": {
+    "registries": {
+      "Source": [
+        {
+          "record_type": "Source",
+          "id": "synthetic-op48-example",
+          "version": 1
+        }
+      ],
+      "Rule": [
+        {
+          "record_type": "Rule",
+          "id": "map",
+          "version": 1
+        }
+      ],
+      "Snapshot": [
+        {
+          "record_type": "Snapshot",
+          "id": "X0",
+          "version": 1
+        },
+        {
+          "record_type": "Snapshot",
+          "id": "X1",
+          "version": 1
+        }
+      ],
+      "Environment": []
+    },
+    "related_records": {
+      "Claim": [
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "c",
+            "version": 1
+          },
+          "proposition": "点検票を内部記録として照合する。",
+          "scope_id": {
+            "record_type": "Scope",
+            "id": "s",
+            "version": 1
+          },
+          "kind": "record_attestation"
+        },
+        {
+          "ref": {
+            "record_type": "Claim",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "proposition": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+          "scope_id": {
+            "record_type": "Scope",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "kind": "record_attestation"
+        }
+      ],
+      "Scope": [
+        {
+          "ref": {
+            "record_type": "Scope",
+            "id": "s",
+            "version": 1
+          },
+          "binders": [
+            {
+              "id": "pair",
+              "type": "item-identifier correspondence",
+              "quantifier": "exists",
+              "depends_on": []
+            }
+          ],
+          "assumptions": [],
+          "domain": {
+            "edition": "rev7",
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "left_ids": [
+              "K",
+              "L"
+            ],
+            "right_ids": [
+              "01",
+              "02"
+            ]
+          },
+          "coordinates": "identifier spaces K/L and 01/02",
+          "measure": {
+            "state": "NA",
+            "reason": "finite identifier correspondence, not a measure statement"
+          },
+          "witnesses": [
+            {
+              "binder": "pair",
+              "depends_on": [],
+              "condition": "approved table, both lists covered; witness unconfirmed"
+            }
+          ],
+          "property": "対象の有限点検票を内部記録として扱う",
+          "anchors": [
+            {
+              "evidence": {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              },
+              "line_range": [
+                1,
+                1
+              ],
+              "kind": "synthetic-record: requirement only"
+            }
+          ]
+        },
+        {
+          "ref": {
+            "record_type": "Scope",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "binders": [
+            {
+              "id": "pair",
+              "type": "item-identifier correspondence",
+              "quantifier": "exists",
+              "depends_on": []
+            }
+          ],
+          "assumptions": [],
+          "domain": {
+            "edition": "rev7",
+            "coordinate": "east-warehouse",
+            "phase": "morning",
+            "left_ids": [
+              "K",
+              "L"
+            ],
+            "right_ids": [
+              "01",
+              "02"
+            ]
+          },
+          "coordinates": "identifier spaces K/L and 01/02",
+          "measure": {
+            "state": "NA",
+            "reason": "finite identifier correspondence, not a measure statement"
+          },
+          "witnesses": [
+            {
+              "binder": "pair",
+              "depends_on": [],
+              "condition": "approved table, both lists covered; witness unconfirmed"
+            }
+          ],
+          "property": "承認済み対応表により K/L と 01/02 が同一品目として対応する（順序固定なし）。",
+          "anchors": [
+            {
+              "evidence": {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              },
+              "line_range": [
+                1,
+                1
+              ],
+              "kind": "synthetic-record: requirement only"
+            }
+          ]
+        }
+      ],
+      "Obligation": [
+        {
+          "ref": {
+            "record_type": "Obligation",
+            "id": "O_B",
+            "version": 1
+          },
+          "required_claim": {
+            "record_type": "Claim",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "origin": {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          },
+          "required_scope": {
+            "record_type": "Scope",
+            "id": "bridge.KL.0102",
+            "version": 1
+          },
+          "discharge_status": {
+            "value": "U",
+            "reason": "approved correspondence not supplied",
+            "refs": []
+          },
+          "evidence_ids": [],
+          "discharge_basis": [],
+          "reopen_condition": "approved versioned correspondence becomes available"
+        }
+      ]
+    },
+    "editions": [
+      {
+        "snapshot": {
+          "record_type": "Snapshot",
+          "id": "X0",
+          "version": 1
+        },
+        "registrations": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 1
+            },
+            "source_version": {
+              "record_type": "Source",
+              "id": "synthetic-op48-example",
+              "version": 1
+            },
+            "path": "synthetic/example.txt",
+            "ranges": {
+              "line_range": [
+                1,
+                1
+              ]
+            },
+            "raw_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture, independent full source unavailable"
+            },
+            "snippet_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture; no claim of byte integrity"
+            },
+            "acquisition": {
+              "from": "OP48 synthetic fixture",
+              "method": "declared",
+              "timestamp": {
+                "state": "U",
+                "reason": "fixture does not assert actual acquisition timestamp"
+              },
+              "conversion": "UTF-8/LF profile"
+            },
+            "integrity": {
+              "whole": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              },
+              "excerpt": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              }
+            },
+            "availability": {
+              "state": "missing",
+              "reason": "shape fixture; no source attached"
+            }
+          },
+          {
+            "ref": {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            },
+            "inputs": [],
+            "target": {
+              "record_type": "Claim",
+              "id": "c",
+              "version": 1
+            },
+            "rule": {
+              "record_type": "Rule",
+              "id": "map",
+              "version": 1
+            },
+            "obligation_ids": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              }
+            ],
+            "applicability": {
+              "value": "U",
+              "reason": "approved correspondence not supplied",
+              "refs": []
+            },
+            "dependency_ids": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              },
+              {
+                "record_type": "Rule",
+                "id": "map",
+                "version": 1
+              },
+              {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              }
+            ]
+          }
+        ],
+        "active_refs": [
+          {
+            "record_type": "Evidence",
+            "id": "e",
+            "version": 1
+          },
+          {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          }
+        ],
+        "evaluation_inputs": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 1
+            },
+            "adoption": "current"
+          },
+          {
+            "ref": {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            },
+            "depends_on": [
+              {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "snapshot": {
+          "record_type": "Snapshot",
+          "id": "X1",
+          "version": 1
+        },
+        "registrations": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 1
+            },
+            "source_version": {
+              "record_type": "Source",
+              "id": "synthetic-op48-example",
+              "version": 1
+            },
+            "path": "synthetic/example.txt",
+            "ranges": {
+              "line_range": [
+                1,
+                1
+              ]
+            },
+            "raw_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture, independent full source unavailable"
+            },
+            "snippet_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture; no claim of byte integrity"
+            },
+            "acquisition": {
+              "from": "OP48 synthetic fixture",
+              "method": "declared",
+              "timestamp": {
+                "state": "U",
+                "reason": "fixture does not assert actual acquisition timestamp"
+              },
+              "conversion": "UTF-8/LF profile"
+            },
+            "integrity": {
+              "whole": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              },
+              "excerpt": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              }
+            },
+            "availability": {
+              "state": "missing",
+              "reason": "shape fixture; no source attached"
+            }
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 2
+            },
+            "source_version": {
+              "record_type": "Source",
+              "id": "synthetic-op48-example",
+              "version": 1
+            },
+            "path": "synthetic/example-v2.txt",
+            "ranges": {
+              "line_range": [
+                1,
+                1
+              ]
+            },
+            "raw_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture, independent full source unavailable"
+            },
+            "snippet_hash": {
+              "state": "U",
+              "reason": "L02 shape fixture; no claim of byte integrity"
+            },
+            "acquisition": {
+              "from": "OP48 synthetic fixture",
+              "method": "declared",
+              "timestamp": {
+                "state": "U",
+                "reason": "fixture does not assert actual acquisition timestamp"
+              },
+              "conversion": "UTF-8/LF profile"
+            },
+            "integrity": {
+              "whole": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              },
+              "excerpt": {
+                "value": "U",
+                "reason": "unverified",
+                "refs": []
+              }
+            },
+            "availability": {
+              "state": "missing",
+              "reason": "shape fixture; no source attached"
+            }
+          },
+          {
+            "ref": {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            },
+            "inputs": [],
+            "target": {
+              "record_type": "Claim",
+              "id": "c",
+              "version": 1
+            },
+            "rule": {
+              "record_type": "Rule",
+              "id": "map",
+              "version": 1
+            },
+            "obligation_ids": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              }
+            ],
+            "applicability": {
+              "value": "U",
+              "reason": "approved correspondence not supplied",
+              "refs": []
+            },
+            "dependency_ids": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              },
+              {
+                "record_type": "Rule",
+                "id": "map",
+                "version": 1
+              },
+              {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              }
+            ]
+          }
+        ],
+        "active_refs": [
+          {
+            "record_type": "Evidence",
+            "id": "e",
+            "version": 2
+          },
+          {
+            "record_type": "Support",
+            "id": "B",
+            "version": 1
+          }
+        ],
+        "evaluation_inputs": [
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 1
+            },
+            "adoption": "historical_only",
+            "current_adoption": "withdrawn"
+          },
+          {
+            "ref": {
+              "record_type": "Evidence",
+              "id": "e",
+              "version": 2
+            },
+            "adoption": "current"
+          },
+          {
+            "ref": {
+              "record_type": "Support",
+              "id": "B",
+              "version": 1
+            },
+            "depends_on": [
+              {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "queries": [
+      [
+        "X1",
+        {
+          "record_type": "Evidence",
+          "id": "e",
+          "version": 1
+        },
+        "historical_exact"
+      ],
+      [
+        "X1",
+        {
+          "record_type": "Evidence",
+          "id": "e",
+          "version": 1
+        },
+        "current_use"
+      ],
+      [
+        "X1",
+        {
+          "record_type": "Evidence",
+          "id": "e",
+          "version": 2
+        },
+        "current_use"
+      ],
+      [
+        "X0",
+        {
+          "record_type": "Evidence",
+          "id": "e",
+          "version": 1
+        },
+        "current_use"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "R01",
+        "patch": []
+      },
+      {
+        "id": "R02",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/editions/1/registrations/0/path",
+            "value": "synthetic/changed-at-same-key.txt"
+          }
+        ]
+      },
+      {
+        "id": "R03",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/editions/1/registrations/2/dependency_ids",
+            "value": [
+              {
+                "record_type": "Obligation",
+                "id": "O_B",
+                "version": 1
+              },
+              {
+                "record_type": "Rule",
+                "id": "map",
+                "version": 1
+              },
+              {
+                "record_type": "Evidence",
+                "id": "e",
+                "version": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

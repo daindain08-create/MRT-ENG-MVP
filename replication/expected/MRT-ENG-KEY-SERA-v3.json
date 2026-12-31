@@ -1,0 +1,63 @@
+{
+  "packet": "MRT-ENG-KEY-SERA-v3",
+  "version": "v0.1.2",
+  "baseline_keys": [
+    {
+      "name": "MRT-ENG-KEY-SERA-v1.json",
+      "sha256": "59e73d7c37daf5ceb67e021615af09024806a63ec5ee06b66254c11214c4b5fe"
+    },
+    {
+      "name": "MRT-ENG-KEY-SERA-v2.json",
+      "sha256": "72ced24dcdee8b6c381e598c703610af85fb574e0fd53d5d61f39a1d4cdc99a7"
+    }
+  ],
+  "inherited": "All D/F41 and L02 verdicts, fixed reference and history conditions unchanged. Compare baseline L02 field column exactly to field_path on all 20 negative controls. Do not alter or rescore v0.1.1 19/20.",
+  "L02_18": {
+    "id": "L02-18",
+    "status": "FAIL",
+    "field_path": "/records/Completeness/0/coverage/0/candidate",
+    "cause_path": "/records/Completeness/0/coverage/0/candidate/ref",
+    "formal_judgment_emitted": false
+  },
+  "shared": "Within each original D fixture compare full fixed canonical records for all common typed keys. Independently check OP50 affected population (Evidence 6, Support 8): enumerate each key and both evaluation states. Reconcile differences without assigning passes based only on aggregate counts. Preserve old resolve/content and independent branches; never add view changes to changed_ids.",
+  "added_controls": [
+    {
+      "id": "R01",
+      "status": "ACCEPTED",
+      "queries_order": [
+        "resolved exact Evidence e@1",
+        "not eligible",
+        "eligible using Evidence e@2",
+        "eligible using Evidence e@1"
+      ],
+      "fixed_support": "same unchanged B@1 bytes, dependency remains e@1",
+      "view": "e@1 eligibility changes by snapshot; support dependency receives different effective evidence state, not a rewrite of B. Registry control only."
+    },
+    {
+      "id": "R02",
+      "status": "FAIL",
+      "collision": {
+        "record_type": "Evidence",
+        "id": "e",
+        "version": 1
+      },
+      "incoming": "/editions/1/registrations/0",
+      "original": "/editions/0/registrations/0",
+      "original_kept": true,
+      "formal_judgment_emitted": false
+    },
+    {
+      "id": "R03",
+      "status": "FAIL",
+      "collision": {
+        "record_type": "Support",
+        "id": "B",
+        "version": 1
+      },
+      "incoming": "/editions/1/registrations/2",
+      "original": "/editions/0/registrations/1",
+      "original_kept": true,
+      "formal_judgment_emitted": false
+    }
+  ]
+}

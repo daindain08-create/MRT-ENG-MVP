@@ -1,0 +1,183 @@
+{
+  "packet": "MRT-ENG-KEY-SERA-v2",
+  "target": "v0.1.1",
+  "baseline_key": {
+    "sha256": "59e73d7c37daf5ceb67e021615af09024806a63ec5ee06b66254c11214c4b5fe",
+    "rule": "D01–D07 and F41-01/02 expectations unchanged; use frozen v1 key, no overwrite"
+  },
+  "check_key": [
+    "fixture_id",
+    "snapshot_id/version",
+    "target",
+    "scope",
+    "guarantee",
+    "corpus_version",
+    "rules_version",
+    "record_type/id/version",
+    "field_path"
+  ],
+  "D02": {
+    "requirement": {
+      "required_claim": {
+        "record_type": "Claim",
+        "id": "bridge.KL.0102",
+        "version": 1
+      },
+      "required_scope": {
+        "record_type": "Scope",
+        "id": "bridge.KL.0102",
+        "version": 1
+      }
+    },
+    "relationship": "the relation remains unproved, no new support; O_B unresolved (U), B unresolved, unchanged V/Q axes and reasons on both snapshots"
+  },
+  "L02": [
+    {
+      "id": "L02-01",
+      "structural": "ACCEPTED",
+      "field": "not applicable",
+      "formal_judgment": "L02_NOT_BLOCKED",
+      "note": "records already supplied as schema check data; acceptance of shape only, not recomputed claim or semantic verification"
+    },
+    {
+      "id": "L02-02",
+      "structural": "FAIL",
+      "field": "/records/Claim/0/proposition",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-03",
+      "structural": "FAIL",
+      "field": "/records/Evidence/0/source_version",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-04",
+      "structural": "FAIL",
+      "field": "/records/Scope/0/binders",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-05",
+      "structural": "FAIL",
+      "field": "/records/Support/0/inputs",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-06",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_claim",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-07",
+      "structural": "FAIL",
+      "field": "/records/Completeness/0/target",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-08",
+      "structural": "FAIL",
+      "field": "/records/Revision/0/old_revision_id",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-09",
+      "structural": "FAIL",
+      "field": "/records/Judgment/0/target",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-10",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_claim",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-11",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_claim",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-12",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_claim",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-13",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_claim",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-14",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_claim",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-15",
+      "structural": "FAIL",
+      "field": "/records/Support/0/applicability/value",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-16",
+      "structural": "FAIL",
+      "field": "/records/Judgment/0/V",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-17",
+      "structural": "FAIL",
+      "field": "/records/Completeness/0/coverage/0/source",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-18",
+      "structural": "FAIL",
+      "field": "/records/Completeness/0/coverage/0/candidate",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-19",
+      "structural": "FAIL",
+      "field": "/records/Scope/0/anchors/0/line_range",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-20",
+      "structural": "FAIL",
+      "field": "/records/Obligation/0/required_scope",
+      "formal_judgment": "FORBIDDEN",
+      "note": "log target path and reason; no formal judgment"
+    },
+    {
+      "id": "L02-LEGACY-D02",
+      "structural": "FAIL",
+      "field": "/obligations/0/required_claim",
+      "formal_judgment": "FORBIDDEN"
+    }
+  ],
+  "grading": "Require independent verification of every mandatory field (the input/output freeze plus types, ranges, references); preserve all v0.1.0 evidence; no mechanical score on fields with unconfirmed semantics; no self-reuse of expected Judgment as engine output."
+}

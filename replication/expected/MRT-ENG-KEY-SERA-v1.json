@@ -1,0 +1,366 @@
+{
+  "packet": "MRT-ENG-KEY-SERA",
+  "version": "1",
+  "baseline": "G2 R2 §7 + OP19; OP41 KEY@1 unchanged",
+  "match_key": [
+    "fixture_id",
+    "snapshot_id",
+    "snapshot_version",
+    "target",
+    "scope",
+    "guarantee",
+    "corpus_version",
+    "rules_version"
+  ],
+  "record_key": [
+    "record_type",
+    "id",
+    "version"
+  ],
+  "full_acceptance": [
+    "eight IR record types as applicable",
+    "scope/source anchor extraction",
+    "fit/integrity/path state",
+    "V/Q and both axes",
+    "valid set, obligations, coverage",
+    "expected typed changes, invalidation reasons and reach, independent branches",
+    "exact old record contents and resolutions",
+    "source review for hardcoding"
+  ],
+  "D": [
+    {
+      "fixture_id": "D01",
+      "X0": {
+        "VQ": [
+          1,
+          1
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "A"
+        ]
+      },
+      "X1": {
+        "VQ": [
+          0,
+          1
+        ],
+        "axes": [
+          "REVIEW_REQUIRED",
+          "NONE_IN_SCOPE"
+        ],
+        "valid": [],
+        "obligations": [],
+        "coverage": [],
+        "reach": [
+          "A"
+        ],
+        "reason": "A: evidence invalid"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    },
+    {
+      "fixture_id": "D02",
+      "X0": {
+        "VQ": [
+          1,
+          0
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "A"
+        ]
+      },
+      "X1": {
+        "VQ": [
+          0,
+          0
+        ],
+        "axes": [
+          "REVIEW_REQUIRED",
+          "UNKNOWN"
+        ],
+        "valid": [],
+        "obligations": [
+          "O_B"
+        ],
+        "coverage": [
+          "B"
+        ],
+        "reach": [
+          "A"
+        ],
+        "reason": "A: evidence invalid, B: fit U"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    },
+    {
+      "fixture_id": "D03",
+      "X0": {
+        "VQ": [
+          1,
+          1
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "A",
+          "B"
+        ]
+      },
+      "X1": {
+        "VQ": [
+          1,
+          1
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "B"
+        ],
+        "obligations": [],
+        "coverage": [],
+        "reach": [
+          "A"
+        ],
+        "reason": "A: evidence invalid; B independent"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    },
+    {
+      "fixture_id": "D04",
+      "X0": {
+        "VQ": [
+          1,
+          1
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "A",
+          "B"
+        ]
+      },
+      "X1": {
+        "VQ": [
+          0,
+          1
+        ],
+        "axes": [
+          "REVIEW_REQUIRED",
+          "NONE_IN_SCOPE"
+        ],
+        "valid": [],
+        "obligations": [],
+        "coverage": [],
+        "reach": [
+          "UP",
+          "a",
+          "A",
+          "B"
+        ],
+        "reason": "UP/A: eA invalid, a loses support; B: mandatory dependency a invalid (not scope F)"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    },
+    {
+      "fixture_id": "D05",
+      "X0": {
+        "VQ": [
+          1,
+          1
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "A"
+        ]
+      },
+      "X1": {
+        "VQ": [
+          0,
+          1
+        ],
+        "axes": [
+          "REVIEW_REQUIRED",
+          "NONE_IN_SCOPE"
+        ],
+        "valid": [],
+        "obligations": [],
+        "coverage": [],
+        "reach": [
+          "A"
+        ],
+        "reason": "A: evidence invalid; B: direct scope F independently"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    },
+    {
+      "fixture_id": "D06",
+      "X0": {
+        "VQ": [
+          1,
+          0
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "A",
+          "B"
+        ]
+      },
+      "X1": {
+        "VQ": [
+          1,
+          0
+        ],
+        "axes": [
+          "RETAIN",
+          "EXISTS"
+        ],
+        "valid": [
+          "B"
+        ],
+        "obligations": [],
+        "coverage": [
+          "O_C"
+        ],
+        "reach": [
+          "A"
+        ],
+        "reason": "B independent; O_C in coverage only, Unlocated"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    },
+    {
+      "fixture_id": "D07",
+      "X0": {
+        "VQ": [
+          0,
+          1
+        ],
+        "axes": [
+          "REVIEW_REQUIRED",
+          "NONE_IN_SCOPE"
+        ],
+        "valid": []
+      },
+      "X1": {
+        "VQ": [
+          0,
+          0
+        ],
+        "axes": [
+          "REVIEW_REQUIRED",
+          "UNKNOWN"
+        ],
+        "valid": [],
+        "obligations": [],
+        "coverage": [
+          "O_Q"
+        ],
+        "reach": [],
+        "reason": "only v0 completeness reuse blocked; O_Q in coverage; v0 historical Q retained"
+      },
+      "expected_changed_ids": [
+        {
+          "record_type": "Evidence",
+          "id": "eNew",
+          "version": 1
+        }
+      ],
+      "historical_check": "compare all X0 keys, complete contents and resolutions before/after; no overwrite, drop or latest rebinding"
+    }
+  ],
+  "F41": [
+    {
+      "id": "F41-01",
+      "positive": "D02/D03 X1 A=(T, failed, excluded); D03 B=(T, verified, valid); D02 B=(U, verified, unresolved); D05 B=(F, verified, excluded)",
+      "negative": "reject output A fit F or A valid for D02/D03; reject conflating D05 F and D02 U"
+    },
+    {
+      "id": "F41-02",
+      "positive": [
+        {
+          "record_type": "Evidence",
+          "id": "eA",
+          "version": 2
+        }
+      ],
+      "negative_labels": [
+        "m2 bare",
+        "m3 wrong_type",
+        "m4 wrong_version",
+        "m5 extra_derived",
+        "m6 missing"
+      ],
+      "negative_expected": "reject record as submitted; no parse/coerce to a valid reference set before comparison; no adoption or edit to old records",
+      "positive_case": "m1",
+      "negative_cases": [
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ]
+    }
+  ]
+}

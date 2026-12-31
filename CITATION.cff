@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo record when using these replication materials."
+title: "MRT-ENG-MVP: Fixed Synthetic Regression Reproduction Package"
+authors:
+  - family-names: dinastand
+    orcid: "https://orcid.org/0009-0008-5871-5451"
+version: "v0.1.2"
+doi: "10.5281/zenodo.24783551"
+repository-code: "https://github.com/daindain08-create/MRT-ENG-MVP"
+url: "https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/mrt/"
