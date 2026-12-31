@@ -1,0 +1,100 @@
+name: Finite checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.event.created && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: publish
+        name: Import pinned public archive and tag the source snapshot
+        run: |
+          set -euo pipefail
+          test ! -e replication
+          echo '352bfc7ad5bab48067a2c8b4089af5aca1bf47a6b5ba6a1c53019084be2d0d78  MRT-ENG-MVP-v0.1.2.zip' > ARCHIVE.sha256
+          for url in 'https://ihatov-research-lab.skillfulpecan32.chatgpt.site/downloads/MRT-ENG-MVP-v0.1.2.zip' 'https://zenodo.org/records/24783551/files/MRT-ENG-MVP-v0.1.2.zip?download=1'; do
+            if curl -fsSL --retry 2 --max-time 60 "$url" -o MRT-ENG-MVP-v0.1.2.zip && sha256sum -c ARCHIVE.sha256; then break; fi
+          done
+          sha256sum -c ARCHIVE.sha256
+          unzip -q MRT-ENG-MVP-v0.1.2.zip -d "$RUNNER_TEMP/pkg"
+          mv "$RUNNER_TEMP/pkg/MRT-ENG-MVP-v0.1.2" replication
+          cat > README.md <<'DOC'
+          # MRT-ENG-MVP: Fixed Synthetic Regression Reproduction Package
+          
+          [![Finite checks](https://github.com/daindain08-create/MRT-ENG-MVP/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/daindain08-create/MRT-ENG-MVP/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24783551.svg)](https://doi.org/10.5281/zenodo.24783551)
+          
+          [dinastand](https://orcid.org/0009-0008-5871-5451) · IHATOV RESEARCH LAB · [Research page / 論文・日本語資料](https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/mrt/)
+          
+          Smoke test for seven unscored results. 合否は未判定のまま、出力形式と件数を確認します。 [Related report / 関連論文](https://doi.org/10.5281/zenodo.24750985)
+          
+          ## Reproduce / 再現手順
+          
+          Linux · Bash · Python 3.12. Run from the repository root.
+          
+              cd replication
+              sha256sum -c SHA256SUMS.txt
+              python3 -I -B src/mrt_eng_mvp.py inputs/MRT-ENG-INPUT-v{2,1,3}.json > report.json
+              python3 -c 'import json; d=json.load(open("report.json")); assert d["acceptance"]=="NOT_ADJUDICATED" and len(d["results"])==7'
+          
+          [Scope and original instructions](replication/) · [Archive](MRT-ENG-MVP-v0.1.2.zip) · [SHA-256](ARCHIVE.sha256)
+          
+          The checks reproduce finite computations. General claims depend on the arguments in the paper. 有限範囲の検算です。一般の場合の証明は論文を参照してください。
+          
+          ## Citation and reuse / 引用と利用条件
+          
+          dinastand (2026). *MRT-ENG-MVP: Fixed Synthetic Regression Reproduction Package*. v0.1.2, Zenodo. https://doi.org/10.5281/zenodo.24783551
+          
+          See the [Zenodo record](https://doi.org/10.5281/zenodo.24783551) and original notices for terms. 原資料の利用条件を参照してください。
+          DOC
+          cat > CITATION.cff <<'CFF'
+          cff-version: 1.2.0
+          message: "Please cite the Zenodo record when using these replication materials."
+          title: "MRT-ENG-MVP: Fixed Synthetic Regression Reproduction Package"
+          authors:
+            - family-names: dinastand
+              orcid: "https://orcid.org/0009-0008-5871-5451"
+          version: "v0.1.2"
+          doi: "10.5281/zenodo.24783551"
+          repository-code: "https://github.com/daindain08-create/MRT-ENG-MVP"
+          url: "https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/mrt/"
+          CFF
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f replication README.md CITATION.cff ARCHIVE.sha256 MRT-ENG-MVP-v0.1.2.zip
+          git commit -m 'Import v0.1.2 verification files from 10.5281/zenodo.24783551'
+          git tag v0.1.2
+          git push --atomic origin HEAD:main refs/tags/v0.1.2
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  replay:
+    needs: import
+    if: always() && (needs.import.result == 'success' || needs.import.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.import.outputs.revision || github.sha }}
+          persist-credentials: false
+      - name: Match archive and expanded source files
+        run: |
+          echo '352bfc7ad5bab48067a2c8b4089af5aca1bf47a6b5ba6a1c53019084be2d0d78  MRT-ENG-MVP-v0.1.2.zip' | sha256sum -c -
+          unzip -q MRT-ENG-MVP-v0.1.2.zip -d "$RUNNER_TEMP/pkg"
+          mv "$RUNNER_TEMP/pkg/MRT-ENG-MVP-v0.1.2" original
+          diff -qr original replication
+      - name: Replay finite computations
+        working-directory: replication
+        env:
+          OMP_NUM_THREADS: '2'
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          python3 -I -B src/mrt_eng_mvp.py inputs/MRT-ENG-INPUT-v{2,1,3}.json > report.json
+          python3 -c 'import json; d=json.load(open("report.json")); assert d["acceptance"]=="NOT_ADJUDICATED" and len(d["results"])==7'
